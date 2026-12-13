@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMUS — Política de Privacidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0c1d;
+      --surface: #1b1533;
+      --surface-elevated: rgba(34, 27, 64, 0.65);
+      --line: rgba(124, 93, 250, 0.28);
+      --line-strong: rgba(124, 93, 250, 0.48);
+      --text: #ece8ff;
+      --muted: #b0a8d1;
+      --accent: #43e5f7;
+      --accent-soft: rgba(67, 229, 247, 0.12);
+      --violet-glow: rgba(124, 93, 250, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--violet-glow), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 95% 15%, rgba(67, 229, 247, 0.09), transparent 55%),
+        linear-gradient(rgba(124, 93, 250, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 93, 250, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(27, 21, 51, 0.92) 0%, rgba(20, 15, 39, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow:
+        0 24px 60px rgba(4, 2, 12, 0.65),
+        inset 0 1px 0 rgba(236, 232, 255, 0.07);
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 30px;
+      background: rgba(15, 12, 29, 0.55);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124, 93, 250, 0.28), rgba(67, 229, 247, 0.2));
+      border: 1px solid rgba(67, 229, 247, 0.35);
+      box-shadow: 0 0 20px rgba(67, 229, 247, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(15, 12, 29, 0.85);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .lang-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lang-tabs button:hover:not(.active) {
+      color: var(--text);
+      background: rgba(236, 232, 255, 0.05);
+    }
+
+    .lang-tabs button.active {
+      background: rgba(67, 229, 247, 0.16);
+      color: #ffffff;
+      box-shadow:
+        inset 0 0 0 1px rgba(67, 229, 247, 0.48),
+        0 4px 12px rgba(67, 229, 247, 0.12);
+    }
+
+    /* Content Area */
+    .content {
+      padding: 32px 30px 28px;
+    }
+
+    .policy-section {
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Block */
+    .hero {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      border: 1px solid rgba(67, 229, 247, 0.36);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .meta-item {
+      background: rgba(15, 12, 29, 0.55);
+      border: 1px solid rgba(124, 93, 250, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Policy Cards */
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid rgba(124, 93, 250, 0.22);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--line-strong);
+      background: rgba(38, 30, 72, 0.72);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(67, 229, 247, 0.3);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.005em;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    /* Custom List */
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgba(67, 229, 247, 0.14);
+      border: 1px solid rgba(67, 229, 247, 0.55);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.2 8.2L6.8 10.8L11.8 5.4' stroke='%2343e5f7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 11px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(15, 12, 29, 0.85);
+      border: 1px solid rgba(124, 93, 250, 0.28);
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    /* Contact Card Accent */
+    .card-contact {
+      background: linear-gradient(135deg, rgba(34, 27, 64, 0.8), rgba(67, 229, 247, 0.08));
+      border-color: rgba(67, 229, 247, 0.32);
+    }
+
+    .contact-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15, 12, 29, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      padding: 18px 30px;
+      background: rgba(15, 12, 29, 0.55);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+      header {
+        padding: 18px 18px;
+      }
+      .content {
+        padding: 22px 18px 20px;
+      }
+      .card {
+        padding: 16px 16px;
+      }
+      footer {
+        padding: 16px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#43e5f7" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="#ece8ff" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ANIMUS</div>
+          <div class="brand-sub">3D Animation Studio</div>
+        </div>
+      </div>
+
+      <div class="lang-tabs" role="tablist" aria-label="Language">
+        <button id="btnEs" class="active" type="button" role="tab" aria-selected="true" onclick="setLang('es')">Español</button>
+        <button id="btnEn" type="button" role="tab" aria-selected="false" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ESPAÑOL -->
+      <section id="secEs" class="policy-section">
+        <div class="hero">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>100% Offline · Sin recopilación de datos</span>
+          <h1>Política de Privacidad</h1>
+          <div class="meta-grid">
+            <div class="meta-item">
+              Aplicación: <strong>ANIMUS — 3D Animation Studio</strong> (<code>com.angeldart.animus</code>)
+            </div>
+            <div class="meta-item">
+              Desarrollador: <strong>Angel Gomez (AngelDart)</strong> · Última actualización: <strong>13 de diciembre de 2026</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">01</span>
+              <h2>1. Resumen</h2>
+            </div>
+            <p>
+              <strong>ANIMUS</strong> es una herramienta de animación 3D que funciona completamente de forma local en tu dispositivo.
+              <strong>No recopilamos, almacenamos, transmitimos ni compartimos ningún dato personal ni información de uso.</strong>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">02</span>
+              <h2>2. Información que recopilamos</h2>
+            </div>
+            <p>Ninguna. La aplicación:</p>
+            <ul class="clean-list">
+              <li>No requiere registro, cuenta de usuario ni inicio de sesión.</li>
+              <li>No solicita el permiso de acceso a Internet (<code>INTERNET</code>).</li>
+              <li>No contiene anuncios ni SDKs de rastreo, analítica o perfilado de terceros.</li>
+              <li>No recopila ubicación, contactos, micrófono, cámara, identificadores del dispositivo ni datos financieros.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">03</span>
+              <h2>3. Archivos locales y almacenamiento en el dispositivo</h2>
+            </div>
+            <p>
+              Cuando importas modelos 3D (<code>.glb</code>, <code>.fbx</code>), archivos de audio, videos de referencia o proyectos
+              (<code>.animdash</code>), o cuando exportas animaciones (<code>.glb</code>) y renders (<code>.mp4</code>), la aplicación
+              utiliza exclusivamente el selector de archivos nativo de Android (Storage Access Framework).
+            </p>
+            <p>
+              Todos tus archivos, preferencias de interfaz (idioma, escala de UI, atajos personalizados) y autoguardados
+              permanecen estrictamente en el almacenamiento local de tu dispositivo y nunca se envían a servidores externos.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">04</span>
+              <h2>4. Servicios de terceros</h2>
+            </div>
+            <p>
+              Esta versión de ANIMUS no integra servicios de terceros que recopilen datos. Si en futuras versiones se añaden
+              compras integradas mediante Google Play Billing o servicios opcionales, esta política se actualizará antes de su lanzamiento.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">05</span>
+              <h2>5. Privacidad de menores</h2>
+            </div>
+            <p>
+              Dado que ANIMUS no recopila ningún tipo de información personal de ningún usuario, tampoco recopila información
+              personal de menores de 13 años (ni de ninguna otra edad).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">06</span>
+              <h2>6. Cambios a esta política</h2>
+            </div>
+            <p>
+              Cualquier cambio futuro en esta Política de Privacidad se publicará en esta misma página actualizando la fecha de
+              "Última actualización".
+            </p>
+          </article>
+
+          <article class="card card-contact">
+            <div class="card-header">
+              <span class="card-num">07</span>
+              <h2>7. Contacto</h2>
+            </div>
+            <p>Si tienes preguntas sobre esta Política de Privacidad, puedes escribir al desarrollador a:</p>
+            <div class="contact-row">
+              <strong>Correo de soporte:</strong>
+              <a href="mailto:TU_CORREO_DE_SOPORTE@gmail.com">TU_CORREO_DE_SOPORTE@gmail.com</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ENGLISH -->
+      <section id="secEn" class="policy-section hidden">
+        <div class="hero">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>100% Offline · Zero Data Collection</span>
+          <h1>Privacy Policy</h1>
+          <div class="meta-grid">
+            <div class="meta-item">
+              App: <strong>ANIMUS — 3D Animation Studio</strong> (<code>com.angeldart.animus</code>)
+            </div>
+            <div class="meta-item">
+              Developer: <strong>Angel Gomez (AngelDart)</strong> · Last updated: <strong>December 13, 2026</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">01</span>
+              <h2>1. Summary</h2>
+            </div>
+            <p>
+              <strong>ANIMUS</strong> is a 3D animation studio that operates entirely locally on your device.
+              <strong>We do not collect, store, transmit, or share any personal data or usage analytics.</strong>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">02</span>
+              <h2>2. Information We Collect</h2>
+            </div>
+            <p>None. The application:</p>
+            <ul class="clean-list">
+              <li>Does not require registration, accounts, or sign-in.</li>
+              <li>Does not request the Android <code>INTERNET</code> permission.</li>
+              <li>Contains no advertisements, analytics, crash trackers, or third-party tracking SDKs.</li>
+              <li>Does not collect location, contacts, microphone, camera, device identifiers, or financial information.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">03</span>
+              <h2>3. Local Files &amp; On-Device Storage</h2>
+            </div>
+            <p>
+              When you import 3D models (<code>.glb</code>, <code>.fbx</code>), audio tracks, reference videos, or project files
+              (<code>.animdash</code>), or export animations (<code>.glb</code>) and rendered videos (<code>.mp4</code>), the app uses
+              Android's native system file picker (Storage Access Framework).
+            </p>
+            <p>
+              All of your creative files, UI preferences (language, UI scale, custom keymaps), and autosaves remain strictly
+              on your device and are never uploaded to external servers.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">04</span>
+              <h2>4. Third-Party Services</h2>
+            </div>
+            <p>
+              This version of ANIMUS does not integrate any third-party data-collecting services. If future releases introduce
+              optional features such as Google Play Billing, this Privacy Policy will be updated prior to release.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">05</span>
+              <h2>5. Children's Privacy</h2>
+            </div>
+            <p>
+              Because ANIMUS does not collect any personal information from any user, it does not knowingly collect personal
+              information from children under 13 (or any other age).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-num">06</span>
+              <h2>6. Changes to This Policy</h2>
+            </div>
+            <p>
+              Any future updates to this Privacy Policy will be posted on this page with an updated "Last updated" date.
+            </p>
+          </article>
+
+          <article class="card card-contact">
+            <div class="card-header">
+              <span class="card-num">07</span>
+              <h2>7. Contact</h2>
+            </div>
+            <p>If you have any questions about this Privacy Policy, please contact the developer at:</p>
+            <div class="contact-row">
+              <strong>Support Email:</strong>
+              <a href="mailto:TU_CORREO_DE_SOPORTE@gmail.com">TU_CORREO_DE_SOPORTE@gmail.com</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>ANIMUS — 3D Animation Studio</span>
+      <span>Package ID: <code>com.angeldart.animus</code></span>
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var isEn = lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'es';
+      document.title = isEn ? 'ANIMUS — Privacy Policy' : 'ANIMUS — Política de Privacidad';
+
+      document.getElementById('secEs').classList.toggle('hidden', isEn);
+      document.getElementById('secEn').classList.toggle('hidden', !isEn);
+
+      var btnEs = document.getElementById('btnEs');
+      var btnEn = document.getElementById('btnEn');
+      btnEs.classList.toggle('active', !isEn);
+      btnEn.classList.toggle('active', isEn);
+      btnEs.setAttribute('aria-selected', String(!isEn));
+      btnEn.setAttribute('aria-selected', String(isEn));
+    }
+
+    if ((navigator.language || '').toLowerCase().startsWith('en')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
